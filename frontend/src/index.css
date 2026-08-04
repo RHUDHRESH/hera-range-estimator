@@ -1,0 +1,92 @@
+/* HERA design system — dark EV terminal, refined for clarity.
+   All component styles live in App.css. This file = reset + tokens. */
+
+:root {
+  /* ---- Surfaces (deep near-black green → panels → inputs) ---- */
+  --bg: oklch(0.18 0.018 165);
+  --bg-2: oklch(0.21 0.02 165);
+  --surface: oklch(0.235 0.02 168);
+  --surface-2: oklch(0.2 0.018 168);
+  --elevated: oklch(0.27 0.022 168);
+
+  /* ---- Ink ramp (all body text ≥ 4.5:1 on --surface) ---- */
+  --ink: oklch(0.96 0.012 160);
+  --ink-2: oklch(0.86 0.014 160);
+  --muted: oklch(0.75 0.018 162);
+  --faint: oklch(0.62 0.018 162);
+
+  /* ---- Brand + semantics ---- */
+  --accent: oklch(0.86 0.19 128);          /* lime */
+  --accent-soft: oklch(0.86 0.19 128 / 0.14);
+  --accent-ink: oklch(0.24 0.05 150);      /* dark text on lime */
+  --ok: oklch(0.82 0.13 178);              /* teal */
+  --ok-soft: oklch(0.82 0.13 178 / 0.14);
+  --warn: oklch(0.82 0.14 78);             /* amber */
+  --warn-soft: oklch(0.82 0.14 78 / 0.15);
+  --danger: oklch(0.72 0.17 32);           /* orange-red */
+  --danger-soft: oklch(0.72 0.17 32 / 0.16);
+
+  /* ---- Lines ---- */
+  --line: oklch(0.98 0.02 160 / 0.1);
+  --line-2: oklch(0.98 0.02 160 / 0.18);
+  --ring: oklch(0.86 0.19 128 / 0.55);
+
+  /* ---- Radius / shadow / motion ---- */
+  --r-xs: 7px;
+  --r-sm: 10px;
+  --r: 14px;
+  --r-lg: 20px;
+  --shadow: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px -12px oklch(0 0 0 / 0.55);
+  --shadow-lg: 0 24px 60px -24px oklch(0 0 0 / 0.7);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---- Type ---- */
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --num: "Inter", system-ui, sans-serif;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+* {
+  scrollbar-color: var(--line-2) transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv05" 1, "ss01" 1;
+  background:
+    radial-gradient(120% 90% at 8% -8%, oklch(0.82 0.13 178 / 0.16), transparent 42%),
+    radial-gradient(120% 90% at 98% 0%, oklch(0.86 0.19 128 / 0.1), transparent 46%),
+    linear-gradient(180deg, var(--bg), var(--bg-2));
+  background-attachment: fixed;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,45 @@
+<div class="result-card">
+  <div class="hero-range">
+    <p class="eyebrow">Displayed range (P10)</p>
+    <p class="p10">{{ "%.1f"|format(p10) }} <span>km</span></p>
+    <p class="quantiles">P50 {{ "%.1f"|format(p50) }} · P90 {{ "%.1f"|format(p90) }} · mean {{ "%.1f"|format(mean) }}</p>
+  </div>
+
+  <div class="badge {% if can_make_it %}ok{% else %}warn{% endif %}">
+    {% if can_make_it %}
+      Can make {{ "%.0f"|format(planned) }} km trip (P10 ≥ planned)
+    {% else %}
+      Risk on {{ "%.0f"|format(planned) }} km trip (P10 {{ "%.1f"|format(p10) }} &lt; planned)
+    {% endif %}
+  </div>
+
+  <div class="compare">
+    <div>
+      <h2>HERA march</h2>
+      <ul>
+        <li>Median march range: <strong>{{ "%.1f"|format(march_range) }} km</strong></li>
+        <li>Division (G.8) comparison: {{ "%.1f"|format(division_range) }} km</li>
+        <li>Energy to floor: {{ "%.2f"|format(energy_kwh) }} kWh</li>
+        <li>Final SoC: {{ "%.1f"|format(soc_final_pct) }}%</li>
+        <li>Limp events: {{ limp_events }}</li>
+        <li>Route: {{ route_name }} ({{ "%.1f"|format(route_km) }} km loop)</li>
+        <li>P90 required SoC (approx): {{ "%.0f"|format(required_soc_p90_pct) }}%</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes bucket</h2>
+      <ul>
+        <li>Bucket range: <strong>{{ "%.1f"|format(bucket_range) }} km</strong></li>
+        <li>EC_mode: {{ "%.3f"|format(bucket_ec) }} kWh/km</li>
+        <li>E_used (planned): {{ "%.2f"|format(bucket_e_used) }} kWh</li>
+        <li>SoC after planned: {{ "%.1f"|format(bucket_soc_final) }}%</li>
+        <li>Initial SoC: {{ "%.0f"|format(soc_pct) }}%</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chart">
+    <h2>SoC vs distance (median sample)</h2>
+    <div class="spark">{{ sparkline | safe }}</div>
+  </div>
+</div>
